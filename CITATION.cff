@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use material from this repository, please cite the bachelor's thesis given under preferred-citation."
+type: dataset
+title: "Wind Tunnel Investigation of Wake Structure and Rotor Performance of a Model Wind Turbine: data, BEM model and analysis code"
+abstract: >-
+  Hot-wire wake records, rotor performance data, the blade element momentum
+  model and the analysis code of a DTU bachelor's thesis on a three-bladed
+  model wind turbine tested in the DTU Red Wind Tunnel.
+authors:
+  - given-names: Sergio
+    family-names: Giannini
+    affiliation: "Technical University of Denmark"
+  - given-names: Aiman
+    family-names: Merzouk
+    affiliation: "Technical University of Denmark"
+repository-code: "https://github.com/Aimanm99/Bachelor-Thesis-Interaction-of-wind-turbine-wakes"
+keywords:
+  - wind turbine wake
+  - wind tunnel testing
+  - hot-wire anemometry
+  - blade element momentum
+  - rotor performance
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  title: "Wind Tunnel Investigation of Wake Structure and Rotor Performance of a Model Wind Turbine"
+  authors:
+    - given-names: Sergio
+      family-names: Giannini
+    - given-names: Aiman
+      family-names: Merzouk
+  institution:
+    name: "Technical University of Denmark"
+    city: "Kongens Lyngby"
+    country: DK
+  year: 2025
+  month: 1
