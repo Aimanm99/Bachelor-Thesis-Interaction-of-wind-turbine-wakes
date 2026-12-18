@@ -25,3 +25,8 @@ This protocol sets the acceptance criteria for every automated check in this rep
 V1, V2, V3 and V4 restate agreements already observed during the audit of the archive that came before this repository update. Here they act as regression tests. V5 and V6 had not been run when this protocol was committed.
 
 The digitised dataset for the ≈4.5° blades (thesis Figs. 5.1–5.3) is published only if V5a and V5b pass. The tip-speed ratio of each experimental point is not digitised. It is computed from the set rotor speed: λ = (2π·RPM/60)·R/V0, with R = 0.30 m and V0 = 2.5 m/s.
+
+## Implementation notes (added after the checks were run; the criteria are unchanged)
+
+- **Tip-speed ratio of the digitised points.** The paragraph above says that λ is computed from the set rotor speed. The archived rotor-speed column turned out to be inconsistent with the archived λ column ([reproducibility.md](reproducibility.md), D4). Each digitised marker is therefore assigned to the nearest value of the archived λ grid, and must lie within 0.05 of it. This grid is λ = 2π·RPM/60·R/V0 for the speeds 200 to 650 RPM implied by the λ column.
+- **Results.** V1–V4, V5a and V5b pass. V6 passes except eq. 5.12 (battery power), and V7 passes for Table 5.1 but not for the count. Both failures are kept as strict expected failures in the test suite and are explained in [reproducibility.md](reproducibility.md), D3 and D5.
