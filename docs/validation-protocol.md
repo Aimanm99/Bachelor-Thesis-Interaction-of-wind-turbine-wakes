@@ -1,0 +1,26 @@
+# Validation protocol
+
+This protocol sets the acceptance criteria for every automated check in this repository. They were fixed and committed **before** the checks were implemented and run. A check that fails is reported as a failure. Tolerances are not adjusted afterwards, and no input is changed to make a result agree.
+
+## Principles
+
+1. **Original material only.** The checks use the BEM solver, inputs and measurement files archived from the thesis work. No replacement solver, synthetic polar or invented measurement is used.
+2. **Fixed tolerances.** Each tolerance is derived from the precision of its reference: machine precision for re-runs of the same code, and half a unit of the last printed digit for values printed in the thesis.
+3. **Labelled provenance.** Every dataset is classed as raw, derived, archived output, transcribed or digitised. Digitised values are never presented as measurements.
+
+## Criteria
+
+| ID | Check | Reference | Acceptance criterion |
+| --- | --- | --- | --- |
+| V1 | The archived BEM solver and run script are re-run in their last archived configuration: pitch −3°, R = 0.31 m, measured blade, SD7003 polar with Re 20,000–100,300. | Archived output `simulation_data.csv` (same code, same inputs) | max \|ΔCp\|, \|ΔCt\|, \|ΔCq\| ≤ 1e-9 at all 30 tip-speed ratios |
+| V2 | The archived BEM output for 0° pitch matches the peak quoted in the thesis. | Thesis §3.3.1: Cp = 0.32 at λ = 6.04 | \|Cp,max − 0.32\| ≤ 0.005 and \|λ(Cp,max) − 6.04\| ≤ 0.005 |
+| V3a | Mean hot-wire voltage of each calibration file. | Archived calibration sheet (10 Dec 2024) | \|ΔE\| ≤ 1e-9 V |
+| V3b | Least-squares 4th-order polynomial without intercept, U(E), through the calibration points. | Thesis §4.2.4: U = 0.2293E⁴ − 0.7118E³ + 1.8082E² − 0.4132E | every coefficient within 5e-5 of the printed value |
+| V4 | Wake mean speed and turbulence intensity computed from the raw TDMS files with the V3b polynomial as printed in the thesis. | Values stored in `data/processed/` | exact re-computation (\|Δ\| ≤ 1e-12); agreement with thesis Figs. 5.4–5.5 is assessed visually and is not an automated criterion |
+| V5a | Axis calibration of the digitised performance figures: the BEM curves of thesis Figs. 5.2 and 5.3 are digitised and compared with the archived BEM outputs they were plotted from (+1° and −3° pitch). | Archived `BEM pitchangles/` CSV files | median \|ΔCp\| ≤ 0.005; median \|ΔCt\| ≤ 0.010 |
+| V5b | Point digitisation: the "Experimental 0°" markers of Fig. 5.2 are digitised and compared with the archived derived table for 0° blades. | Archived sheet *Testexperiment* | \|ΔCp\| ≤ 0.005 at every point |
+| V6 | Energy-balance arithmetic of thesis eqs. 5.7–5.13, using the inputs printed in the thesis. | Thesis §5.3 | each printed result reproduced to its printed number of decimals |
+
+V1, V2, V3 and V4 restate agreements already observed during the audit of the archive that came before this repository update. Here they act as regression tests. V5 and V6 had not been run when this protocol was committed.
+
+The digitised dataset for the ≈4.5° blades (thesis Figs. 5.1–5.3) is published only if V5a and V5b pass. The tip-speed ratio of each experimental point is not digitised. It is computed from the set rotor speed: λ = (2π·RPM/60)·R/V0, with R = 0.30 m and V0 = 2.5 m/s.
