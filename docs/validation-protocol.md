@@ -20,6 +20,7 @@ This protocol sets the acceptance criteria for every automated check in this rep
 | V5a | Axis calibration of the digitised performance figures: the BEM curves of thesis Figs. 5.2 and 5.3 are digitised and compared with the archived BEM outputs they were plotted from (+1° and −3° pitch). | Archived `BEM pitchangles/` CSV files | median \|ΔCp\| ≤ 0.005; median \|ΔCt\| ≤ 0.010 |
 | V5b | Point digitisation: the "Experimental 0°" markers of Fig. 5.2 are digitised and compared with the archived derived table for 0° blades. | Archived sheet *Testexperiment* | \|ΔCp\| ≤ 0.005 at every point |
 | V6 | Energy-balance arithmetic of thesis eqs. 5.7–5.13, using the inputs printed in the thesis. | Thesis §5.3 | each printed result reproduced to its printed number of decimals |
+| V7 | Tip-vortex count (thesis §5.2.2): hot-wire voltage at 1D, 35 cm from the axis; samples with \|Z-score\| > 2; a new vortex is counted only when more than 0.04 s after the previous counted one. Added on 18 Dec 2026, before it was first run. | Thesis: 83 vortices in 10 s; Table 5.1 rows at t = 2.493, 2.548, 2.596, 2.637 s | count equal to 83 on one side of the axis (+35 or −35 cm); the four rows of Table 5.1 reproduced to their printed decimals |
 
 V1, V2, V3 and V4 restate agreements already observed during the audit of the archive that came before this repository update. Here they act as regression tests. V5 and V6 had not been run when this protocol was committed.
 
