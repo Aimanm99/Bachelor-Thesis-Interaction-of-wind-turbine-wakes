@@ -59,6 +59,8 @@ The section 5 text and figures agree with the data. The authors have confirmed t
 
 **D6: rotor radius in the run script.** The last archived run script uses R = 0.31 m. The thesis and Table A.1 give a blade tip at 0.30 m. The solver shifts the blade stations to end at R, so the two values give different results (see D1).
 
+**D7: blockage ratio.** The thesis states that the rotor area is more than 10 % of the tunnel cross-section (§5.2.1). With R = 0.30 m and the 1.8 m × 1.65 m section, the ratio is π·0.30²/(1.8·1.65) = 9.5 %; it is 10.2 % for R = 0.31 m. Either way the ratio is at the 10 % guideline the thesis cites, so the qualitative conclusion on confinement is unaffected.
+
 ## Low-speed limitation of the wake data
 
 At 2D, 3D and 4D many points read below 1 m/s, and TI reaches 91 % at 3D. Between 0 and 1 m/s the calibration has only two points, at 0 and 1 m/s, so the fourth-order polynomial is interpolating across a wide gap there. Read the low-speed values and their turbulence intensities with this in mind. The thesis makes a similar remark for the hub region at 2D (§5.2.1).

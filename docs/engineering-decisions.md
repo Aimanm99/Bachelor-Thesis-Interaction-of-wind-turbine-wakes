@@ -61,7 +61,7 @@ The main decisions of the thesis, each traced from problem to outcome. Every ent
 | | |
 | --- | --- |
 | **Problem** | The funded project concerns wake interaction. The thesis had to establish whether a second turbine could operate in the wake of the first in this tunnel (§1, §6.1). |
-| **Constraint** | Open test section of 1.8 m × 1.65 m, rotor area above 10 % of the cross-section, and a wall about 6D downstream. One probe, traversed by hand (§4.2.5, §5.2.1). |
+| **Constraint** | Open test section of 1.8 m × 1.65 m, rotor disc about 10 % of the cross-section (thesis: above 10 %; 9.5 % for R = 0.30 m), and a wall about 6D downstream. One probe, traversed by hand (§4.2.5, §5.2.1). |
 | **Decision** | The wake was traversed in 5 cm steps at 1D, 2D, 3D and 4D, at the optimum operating point (425 RPM, λ ≈ 5.3), sampling at 1 kHz for 10 s per point. |
 | **Outcome** | At 4D the mean speed is 0.57–0.88 m/s across the whole traverse, against 2.5 m/s free stream. The wake fills the measured width and has not recovered. The authors judged a second turbine in this configuration not feasible (§6.1). |
 | **Limitation** | Single horizontal line and single wire, no data beyond 4D, and confinement effects specific to this facility. |
