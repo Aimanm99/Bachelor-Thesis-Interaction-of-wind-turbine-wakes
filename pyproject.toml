@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesis-analysis"
+version = "1.0.0"
+description = "Reproducible processing of the measurements and BEM outputs of the DTU bachelor thesis 'Wind Tunnel Investigation of Wake Structure and Rotor Performance of a Model Wind Turbine'"
+authors = [{ name = "Aiman Merzouk" }, { name = "Sergio Giannini" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "npTDMS>=1.7",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+# the archived BEM solver imports these at module level
+bem = ["seaborn>=0.12", "ipdb>=0.13"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: BEM re-run (several minutes)"]
