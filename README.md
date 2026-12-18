@@ -57,7 +57,7 @@ Before wakes can be studied with several turbines, one turbine must be well char
 - **Low Reynolds number.** The blade sections operate around Re = 40,000. At that Reynolds number the lift-to-drag ratio of the SD7003 airfoil depends strongly on Reynolds number and angle of attack.
 - **Uncertain model input.** An earlier project on this turbine could not match its BEM model to measurements, partly because the modelled blade differed from the manufactured one.
 - **Small signals, no torque sensor.** At 2.5 m/s the rotor produces about one watt or less. Torque had to be inferred from the motor controller's current estimate.
-- **Confined facility.** The rotor area exceeds 10 % of the tunnel cross-section, and a wall stands about 6D downstream.
+- **Confined facility.** The rotor disc covers about 10 % of the tunnel cross-section (9.5 % for R = 0.30 m; the thesis states more than 10 %), and a wall stands about 6D downstream.
 
 ### Approach
 
@@ -119,7 +119,7 @@ From the thesis contribution statement: *"Before the experimental phase, Sergio 
 | BEM curves in the thesis | Archived outputs published; the configuration that produced them was not archived | R3 |
 | Measured Cp, Ct at 0° / ≈4.5° | Archived derived table / digitised from figures | R2 / R1 |
 
-Scale, evidence and the six disagreements found between the thesis text and the archived files: [docs/reproducibility.md](docs/reproducibility.md). Acceptance criteria were committed before the checks were run: [docs/validation-protocol.md](docs/validation-protocol.md).
+Scale, evidence and the seven disagreements found between the thesis text and the archived files: [docs/reproducibility.md](docs/reproducibility.md). Acceptance criteria were committed before the checks were run: [docs/validation-protocol.md](docs/validation-protocol.md).
 
 ```bash
 pip install -e ".[bem,test]"
