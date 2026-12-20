@@ -4,10 +4,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from thesis_analysis.hotwire import read_voltage
+from thesis_analysis.hotwire import read_voltage, tip_vortex_events
 
 ROOT = Path(__file__).resolve().parents[1]
-FILE = ROOT / "data/raw/hotwire/wake_pitched_blades_2024-12-10/x1D/y+035cm.tdms"
+FOLDER = ROOT / "data/raw/hotwire/wake_pitched_blades_2024-12-10/x1D"
+FILE = FOLDER / "y+035cm.tdms"
 
 # Thesis Table 5.1: time [s], hot-wire value [V], Z-score
 TABLE_5_1 = [(2.493, 1.052, -2.620), (2.548, 1.639, 2.183),
@@ -28,6 +29,13 @@ def test_v7_table_5_1_rows_reproduced():
     "one) gives 78 events at +35 cm and 55 at -35 cm, not the 83 reported in the thesis. "
     "The thesis does not specify its grouping rule further; no other rule was tried."))
 def test_v7_vortex_count():
-    from thesis_analysis.hotwire import tip_vortex_events
+    counts = {side: len(tip_vortex_events(read_voltage(FOLDER / f"y{side}035cm.tdms")))
+              for side in "+-"}
+    assert 83 in counts.values(), counts
 
-    assert len(tip_vortex_events(read_voltage(FILE))) == 83
+
+def test_vortex_gap_rule_uses_whole_samples():
+    # Two outliers exactly 40 samples (0.04 s) apart are one vortex, 41 samples apart two.
+    e = np.zeros(1000)
+    e[[100, 140, 181]] = 50.0
+    assert list((tip_vortex_events(e)["time_s"] * 1000).round().astype(int)) == [100, 181]

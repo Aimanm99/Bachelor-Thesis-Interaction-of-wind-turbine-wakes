@@ -35,6 +35,13 @@ def test_eq_5_13_right_hand_side():
 
 
 @pytest.mark.xfail(strict=True, reason=(
+    "Eq. 5.13 prints 2.378 for P_batt + P_mech, which follows from P_batt = 1.728 W. "
+    "With the 0.13 A stated in the text the sum is 2.522 W (docs/reproducibility.md, D3)."))
+def test_eq_5_13_left_hand_side_with_stated_current():
+    assert round(B.inflow, 3) == 2.378
+
+
+@pytest.mark.xfail(strict=True, reason=(
     "Eq. 5.12 uses P_batt = 1.728 W, which equals 14.4 V x 0.12 A (the 300 RPM row of the "
     "archived battery-current sheet). With the 0.13 A stated in the text, P_batt = 1.872 W. "
     "Reported in docs/reproducibility.md; the thesis is not altered."))
