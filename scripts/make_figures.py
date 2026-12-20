@@ -90,8 +90,8 @@ def performance():
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
     fig.subplots_adjust(bottom=0.27, wspace=0.25)
-    _note(fig, "V0 = 2.5 m/s. The thesis pairs each blade set with the BEM run 4° below its "
-               "pitch: ≈4.5° with +1°, 0° with −3° (§5.1.1). Error bars as drawn in thesis Figs. 5.1 and 5.3.",
+    _note(fig, "V0 = 2.5 m/s. As in the thesis (§5.1.1), the ≈4.5° blades are compared with the BEM optimum (+1°) "
+               "and the 0° blades with BEM 4° below it (−3°). Error bars as drawn in thesis Figs. 5.1 and 5.3.",
           y=-0.04)
     fig.savefig(OUT / "performance_cp_ct.png")
     plt.close(fig)
