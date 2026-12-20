@@ -7,4 +7,4 @@ npTDMS==1.14.0
 pillow==13.0.0
 seaborn==0.13.2
 ipdb==0.13.13
-pytest
+pytest==9.2.0
