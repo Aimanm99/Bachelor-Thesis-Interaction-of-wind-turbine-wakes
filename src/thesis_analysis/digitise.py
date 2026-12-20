@@ -99,7 +99,7 @@ def find_markers(img: np.ndarray, rgb, tol: int = 12, close: int = 5, open_: int
     areas = ndimage.sum(mask, labels, idx)
     centres = ndimage.center_of_mass(mask, labels, idx)
     keep = [(c[1], c[0]) for c, a in zip(centres, areas) if a >= min_area]
-    return np.array(sorted(keep))
+    return np.array(sorted(keep)) if keep else np.empty((0, 2))
 
 
 def trace_curve(img: np.ndarray, rgb, tol: int = 12, min_pixels: int = 1) -> np.ndarray:

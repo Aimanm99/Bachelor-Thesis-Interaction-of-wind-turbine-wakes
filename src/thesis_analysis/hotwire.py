@@ -21,7 +21,6 @@ from nptdms import TdmsFile
 #: Calibration coefficients printed in the thesis (§4.2.4), highest power first.
 THESIS_CALIBRATION = (0.2293, -0.7118, 1.8082, -0.4132)
 FREE_STREAM_SPEED = 2.5  # m/s, tunnel set point
-ROTOR_DIAMETER = 0.60  # m
 
 
 def read_voltage(path: str | Path) -> np.ndarray:
@@ -58,11 +57,18 @@ _CAL_NAME = re.compile(r"U_(\d+\.\d)mps\.tdms$")
 _WAKE_NAME = re.compile(r"y([+-]\d{3})cm\.tdms$")
 
 
+def _match(pattern: re.Pattern, path: Path) -> str:
+    match = pattern.search(path.name)
+    if match is None:
+        raise ValueError(f"{path}: file name does not match {pattern.pattern!r}")
+    return match.group(1)
+
+
 def calibration_points(folder: str | Path) -> pd.DataFrame:
     """Mean voltage of every calibration file in *folder*, sorted by speed."""
     rows = []
     for path in sorted(Path(folder).glob("U_*mps.tdms")):
-        speed = float(_CAL_NAME.search(path.name).group(1))
+        speed = float(_match(_CAL_NAME, path))
         e = read_voltage(path)
         rows.append({"speed_mps": speed, "mean_voltage_V": e.mean(), "n_samples": e.size})
     return pd.DataFrame(rows).sort_values("speed_mps", ignore_index=True)
@@ -78,7 +84,7 @@ def wake_profiles(folder: str | Path, coeffs=THESIS_CALIBRATION) -> pd.DataFrame
     for station in sorted(Path(folder).glob("x*D")):
         x_d = int(station.name[1:-1])
         for path in station.glob("y*cm.tdms"):
-            y_cm = int(_WAKE_NAME.search(path.name).group(1))
+            y_cm = int(_match(_WAKE_NAME, path))
             u = voltage_to_speed(read_voltage(path), coeffs)
             mean, std = u.mean(), u.std(ddof=0)
             rows.append(
@@ -101,17 +107,20 @@ def tip_vortex_events(voltage: np.ndarray, sample_rate: float = 1000.0,
 
     Samples whose Z-score magnitude exceeds *z_threshold* are outliers. An
     outlier is counted as a new vortex only if it lies more than *min_gap_s*
-    after the previous counted one. The Z-score uses the sample standard
-    deviation of the whole 10 s record.
+    after the previous counted one; the gap is compared in whole samples, so
+    that floating-point rounding cannot decide it. The Z-score uses the sample
+    standard deviation of the whole 10 s record. The sample reported for each
+    vortex is the first one above the threshold.
     """
     e = np.asarray(voltage, dtype=float)
     z = (e - e.mean()) / e.std(ddof=1)
     t = np.arange(e.size) / sample_rate
-    events, last = [], -np.inf
+    min_gap = int(round(min_gap_s * sample_rate))
+    events, last = [], None
     for i in np.flatnonzero(np.abs(z) > z_threshold):
-        if t[i] - last > min_gap_s:
+        if last is None or i - last > min_gap:
             events.append(i)
-            last = t[i]
+            last = i
     idx = np.array(events, dtype=int)
     return pd.DataFrame({"time_s": t[idx], "voltage_V": e[idx], "z_score": z[idx],
                          "type": np.where(z[idx] > 0, "Maxima", "Minima")})
