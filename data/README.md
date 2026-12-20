@@ -26,6 +26,13 @@ Each dataset belongs to exactly one provenance class. The class tells how far th
 | `digitised/performance_blades_4p5deg.csv` | digitised | Cp and Ct against λ for the blades at ≈4.5°, with error-bar ends | Thesis Figs. 5.1–5.3, `scripts/digitise_performance.py` |
 | `transcribed/blade_geometry_table_a1.csv` | transcribed | Thesis Table A.1: radius, twist, chord, airfoil at 32 stations | Thesis p. 56 |
 
+Column names carry their units where they have one (`_mps`, `_V`, `_A`, `_pct`). Other columns:
+
+- `transcribed/blade_geometry_table_a1.csv`: `r` in m, `teta` (twist at 0° pitch) in degrees, `chord` in m, as the BEM solver expects.
+- `processed/wake_profiles_pitched_blades.csv`: `u_std_mps` is the standard deviation of the 10,000 speed samples; `ti_local_pct` = 100·σ/U at the point; `ti_freestream_pct` = 100·σ/2.5 m/s, as in thesis Fig. 5.6.
+- `digitised/performance_blades_4p5deg.csv`: `cp` is read from Fig. 5.1, `cp_fig5_2` is the same point read from Fig. 5.2 as a cross-check, and `*_errbar_low/high` are the ends of the error bars as drawn.
+- `derived/energy_balance_battery_current.csv`: current in A as listed in the authors' sheet. The values at 575–650 RPM are negative; the sign convention is not recorded ([reproducibility.md](../docs/reproducibility.md), D8).
+
 The BEM inputs and outputs are in [`../bem/`](../bem/README.md).
 
 ## Notes on individual datasets

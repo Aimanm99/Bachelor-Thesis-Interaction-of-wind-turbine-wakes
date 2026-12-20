@@ -49,7 +49,7 @@ The two procedures are listed step by step in §4.3.1.
 
 ## 5. BEM model
 
-The rotor was modelled with a blade element momentum solver written by the supervisor, Fabio Pierella, following Hansen, *Aerodynamics of Wind Turbines*, chapter 6 (§3.2). In the thesis the solver was set up and run for this rotor; both authors made the changes to it. The solver, its inputs, the archived outputs and the list of changes are in [`bem/`](../bem/README.md).
+The rotor was modelled with a blade element momentum solver written by the supervisor, Fabio Pierella (§3.2). Its documentation refers to Hansen, *Aerodynamics of Wind Turbines*, chapter 6. In the thesis the solver was set up and run for this rotor; both authors made the changes to it. The solver, its inputs, the archived outputs and the list of changes are in [`bem/`](../bem/README.md).
 
 The model inputs are the measured blade geometry and the SD7003 polars measured at DTU, which span Re ≈ 20,000–100,000. It is run at V0 = 2.5 m/s for λ from 2.5 to 8.2 and for blade pitch from −3° to +5°. For each blade element the solver iterates the axial and tangential induction factors with Prandtl's tip-loss factor and Glauert's correction, then integrates the loads into thrust, torque, Cp and Ct (§2.3, §3.2). The thesis states the usual BEM assumptions: steady, uniform inflow, independent annuli and two-dimensional airfoil data (§2.3.5).
 
@@ -57,10 +57,17 @@ The model outputs used in the thesis are shown in [Fig. 3.1](figures/fig3-1-blad
 
 ## 6. How the comparison was set up
 
-**Pitch pairing.** Experiment and model are compared at different pitch settings, so each value must be read with its pitch. At 0° pitch the BEM mean angle of attack on the outer blade was 4.66°. At +1° it was 4.56°, closer to the 4.5° optimum of the SD7003 at Re ≈ 40,000 (§3.3.1). The thesis therefore pairs:
+**Pitch pairing.** Experiment and model are compared at different pitch settings, so each value must be read with its pitch. Two optima appear in the thesis:
+
+- In the model, the mean angle of attack on the outer blade was 4.66° at 0° pitch and 4.56° at +1°, closer to the 4.5° optimum of the SD7003 at Re ≈ 40,000. The BEM Cp peak is highest at +1° (§3.3.1).
+- On the turbine, the blades were re-pitched about 4.5° above their 0° reference, aiming at the airfoil's optimum angle of attack of 4–5° (§4.2.4).
+
+The thesis treats each as the optimum of its own set-up and pairs runs at the same offset from it (§5.1.1, p. 40):
 
 - the pitched blades (≈ 4.5°) with BEM at +1° ([Fig. 5.1](figures/fig5-1-cp-experiment-vs-bem.png), [Fig. 5.3](figures/fig5-3-ct-experiment-vs-bem.png));
-- the 0° blades with BEM at −3°, keeping the same 4° offset ([Fig. 5.2](figures/fig5-2-cp-pitch-comparison.png)).
+- the 0° blades with BEM at −3°, 4° below the BEM optimum ([Fig. 5.2](figures/fig5-2-cp-pitch-comparison.png)).
+
+The thesis does not explain why the two optima differ, for example through a difference between the physical pitch reference and the twist datum of the model. The comparison should therefore be read for trend, peak level and shift.
 
 | Case | Pitch | Peak Cp | λ at peak | Where the number comes from |
 | --- | --- | --- | --- | --- |
@@ -72,7 +79,7 @@ The model outputs used in the thesis are shown in [Fig. 3.1](figures/fig3-1-blad
 
 The peak thrust coefficients are 0.675 at λ = 5.03 for the experiment (digitised) and 0.730 for BEM at +1°. The thesis conclusions round the peak Cp values differently (0.34, 0.27, 0.33). This difference is listed as D2 in [reproducibility.md](reproducibility.md).
 
-**What the authors conclude** (§5.1.1, §6.1). The measured curves follow the BEM trend with a similar peak. They are flatter and sit about one unit of λ lower. The authors attribute this to:
+**What the authors conclude** (§5.1.1, §6.1). The measured curves follow the BEM trend with a similar peak. They are flatter and peak at a lower λ: about one unit lower according to the thesis, and 0.8 (≈ 4.5° blades) and 0.6 (0° blades) lower in the data. The authors attribute this to:
 
 - Reynolds-number effects;
 - deviations in blade manufacture;
